@@ -1,0 +1,7 @@
+// node test/krizeni.js   trubky různých rozvodů, které procházejí skrz sebe
+const P=__dirname+'/../';const S=require(P+'src/stavitel.js');globalThis.S3=S;require(P+'modely/cernolice-tzb.js');require(P+'modely/cernolice.js');const b=S.model(),T=/^(kanalizace|dest|voda|topeni|chlazeni|vzt|elektro|prirady)$/;
+const seg=[];for(const e of b.prvky)if(T.test(e.v))for(const t of e.t)if(t.k==='R'&&t.r<.2)for(let i=1;i<t.b.length;i++)seg.push({e,a:t.b[i-1],b:t.b[i],r:t.r});
+const cl=(v)=>Math.max(0,Math.min(1,v)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],sub=(a,b)=>a.map((q,i)=>q-b[i]);
+const dist=(p,q)=>{const d1=sub(p.b,p.a),d2=sub(q.b,q.a),r=sub(p.a,q.a),a=dot(d1,d1),e=dot(d2,d2),f=dot(d2,r),c=dot(d1,r),B=dot(d1,d2),D=a*e-B*B;let s=D>1e-12?cl((B*f-c*e)/D):0,t=e?(B*s+f)/e:0;if(t<0){t=0;s=a?cl(-c/a):0}else if(t>1){t=1;s=a?cl((B-c)/a):0}const A=p.a.map((v,i)=>v+d1[i]*s),C=q.a.map((v,i)=>v+d2[i]*t);return[Math.hypot(...sub(A,C)),A]};
+const m=new Map();for(let i=0;i<seg.length;i++)for(let j=i+1;j<seg.length;j++){const p=seg[i],q=seg[j];if(p.e===q.e||p.e.v===q.e.v&&!/topeni|chlazeni|voda/.test(p.e.v))continue;if(p.e.v===q.e.v&&p.e.m===q.e.m)continue;if(/Talíř/.test(p.e.n+q.e.n))continue;const[d,A]=dist(p,q);if(d<p.r+q.r-.001){const k=p.e.n+' × '+q.e.n;if(!m.has(k))m.set(k,A.map((v,i)=>i<2?Math.round(v*1000+(i?90000:25000)):+v.toFixed(3)).join(' ')+' o '+Math.round((p.r+q.r-d)*1000)+' mm')}}
+for(const[k,v]of m)console.log(k,'|',v);console.log(m.size);
