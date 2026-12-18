@@ -19,7 +19,7 @@
   // ---------- Fáze návrhu ----------
   const FAZE = [['pozemek', 'Pozemek'], ['situace', 'Situace'], ['objem', 'Objem'], ['konstrukce', 'Konstrukce']], OBDELNIK = ['deska', 'vykop', 'hmota'], jeObd = b => OBDELNIK.includes(b.druh) || b.tvar === 'obdelnik';
   const PROHLIZENI = { id: '', druh: 'prohlizeni', hodn: {}, barva: [0, 0, 0, 0] }; // fáze bez nástrojů, jen se rozhlížíš
-  // Ve 2D se pracuje jako v AutoCADu: bez nástroje se vybírá, nástroj běží do Esc nebo pravého tlačítka
+  // Ve 2D se pracuje jako v CADu: bez nástroje se vybírá, nástroj běží do Esc nebo pravého tlačítka
   const VYBER = { id: 'vyber', druh: 'vyber', hodn: {}, barva: [0, 0, 0, 0] };
   const akt = () => plan.zap && vybiram ? (roz && roz.nastroj) || VYBER : sada[blok];
   let vybiram = false, vybrane = new Set(), okno = null, pan = null, jednou = false;

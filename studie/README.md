@@ -4,7 +4,7 @@ Stránka `studie/index.html`: pozemek z ČÚZK a hmoty domu, ovládání jako v 
 
 ## Fáze návrhu
 
-Ve 3D se pohybuješ jako ve hře, ve 2D jako v AutoCADu (výběr, okno, úchopy, kolečko).
+Ve 3D se pohybuješ jako ve hře, ve 2D jako v běžném CADu (výběr, okno, úchopy, kolečko).
 
 1. **Pozemek:** parcela, terén, katastr a okolní domy z ČÚZK. Jen prohlížení, bez nástrojů.
 2. **Situace:** 2D papír s vrstevnicemi. Dům, garáž, stání, příjezd, opěrné zdi, sítě a kóty. Hlídá plochy a odstupy.

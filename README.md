@@ -23,3 +23,7 @@ Prohlídka domu v detailu provádění stavby. Chůze jako v Minecraftu, rentgen
 Rozvody (ZTI, UT, chlazení, VZT, elektro) jsou NÁVRH, ve výkresech PE1 nejsou. Model je školní projekt, nestavět podle něj. Terén: DMR 5G, © ČÚZK.
 
 **Vlastní AI agent** (Claude Code, Codex, Cursor…): postup je v [AGENTS.md](AGENTS.md).
+
+## Licence
+
+[MIT](LICENSE). Používej, upravuj a šiř, jen nech uvedeného autora.
