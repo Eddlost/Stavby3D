@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src data:; connect-src https://ags.cuzk.gov.cz; form-action 'none'">
+<title>Stavby3D – studie pozemku</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2213%22 fill=%22%231f2630%22/%3E%3Cpath d=%22M8 50h48%22 stroke=%22%233b82f6%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Ctext x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-family=%22Arial%2CHelvetica%2Csans-serif%22 font-weight=%22700%22 font-size=%2227%22 fill=%22%23fff%22%3E%3Ctspan fill=%22%238fb8ff%22%3Ec%3C/tspan%3EED%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#c9deef;font:14px/1.45 system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+#platno{position:fixed;inset:0;width:100%;height:100%;display:block}.plan #platno{cursor:crosshair}#papir{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#okno{position:fixed;border:1px solid #1e6edc;background:#1e6edc22}#okno.kriz{border:1px dashed #1c8a3a;background:#1c8a3a22}#okno[hidden]{display:none}.pan #platno{cursor:grabbing!important}.plan #lista div{pointer-events:auto;cursor:pointer}#papir[hidden],#znacky[hidden]{display:none}.papir #lista .ted{border-color:#e07a24}.papir #popis{color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+kbd{font:600 11px ui-monospace,monospace;background:#ffffff26;border-radius:3px;padding:1px 5px}
+#hud>*{position:fixed;pointer-events:none}.panel{background:#14191fcc;border-radius:6px;padding:8px 12px}
+#kriz{left:50%;top:50%;width:22px;height:22px;margin:-11px;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat}.plan #kriz,.meri #kriz{display:none}
+#popis{left:50%;top:50%;margin:16px 0 0 16px;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 0 4px #000,0 1px 2px #000;white-space:nowrap}
+#popis small{display:block;font-weight:500;font-size:12px;opacity:.92}
+#zadani{position:fixed;left:50%;top:50%;transform:translate(40px,-50%);width:250px;padding:14px 16px;background:#14191ff2}#zadani[hidden]{display:none}#zadani label{display:grid;grid-template-columns:1fr 96px 22px;align-items:center;gap:8px;margin-top:8px}#zadani input{width:100%;font:600 15px system-ui;text-align:right;color:#fff;background:#2a333d;border:1px solid #ffffff30;border-radius:5px;padding:6px 8px}#zadani input:focus{outline:2px solid #dd7429}#zadani [aria-invalid=true]{border-color:#ff7a5c}#zadani i{font-style:normal;opacity:.6}#zadani button{width:100%;margin:12px 0 8px;background:#c8641e}#zadani p{font-size:12px;opacity:.7}
+#dole{bottom:14px;left:0;right:0;text-align:center}#parametry{display:inline-block;margin-bottom:8px}#parametry:empty{display:none}
+#lista{display:flex;justify-content:center;gap:4px}#lista div{position:relative;width:74px;padding:8px 4px 6px;background:#14191fcc;border:2px solid #0000;border-radius:6px;font-size:12px}
+#lista .ted{border-color:#fff;background:#2a333dee}#lista i{display:block;width:30px;height:30px;margin:0 auto 5px;border-radius:3px;box-shadow:inset -5px -5px #0003}#lista kbd{position:absolute;left:4px;top:4px;background:none;padding:0}#lista span{display:block;white-space:nowrap}
+#faze{left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px 10px 4px 4px;pointer-events:auto!important}#faze button{background:none;padding:6px 14px;color:#b9c4ce}#faze .ted{background:#c8641e;color:#fff}#faze kbd{margin-left:6px}
+#znacky{inset:0;overflow:hidden}#znacky div{position:absolute;left:0;top:0;background:#1e6edc;color:#fff;font:600 12px system-ui;padding:1px 6px;border-radius:4px;font-variant-numeric:tabular-nums}#znacky .spatne{background:#d63a2c}.meri #znacky,.meri #faze{display:none}
+#vykaz .ano b{color:#8fe08f}#vykaz .ne b,#vykaz p.ne{color:#ff9b84}#vykaz small{opacity:.65}#vykaz p{font-size:12px;margin-top:4px}
+.okno{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#1b2229;border-radius:10px;padding:22px 26px;width:min(680px,94vw);max-height:92vh;overflow:auto}.okno[hidden]{display:none}.okno h2{font-size:19px;margin-bottom:12px}#napoveda{width:min(520px,94vw)}.sl{display:grid;grid-template-columns:1fr 1fr;gap:26px}fieldset{border:0;padding:0;min-width:0}legend{font-weight:600;margin-bottom:4px;color:#b9c4ce}.okno label{display:grid;grid-template-columns:1fr 92px 46px;align-items:center;gap:8px;margin-top:7px}.okno input,.okno select{width:100%;font:15px system-ui;color:#fff;background:#2a333d;border:1px solid #ffffff30;border-radius:5px;padding:6px 8px}.okno [name=nazev],.okno [name=typ],.okno [name=l_zdroj]{grid-column:2/4}.okno input[inputmode]{text-align:right}.okno input:focus,.okno select:focus{outline:2px solid #dd7429}.okno [aria-invalid=true]{border-color:#ff7a5c}.okno i{font-style:normal;opacity:.6;white-space:nowrap}.hlavni{background:#c8641e;margin-top:18px}.hlavni:hover{background:#dd7429}
+#aktualni{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 16px;margin:16px 0 20px}#aktualni[hidden]{display:none}#aktualni h2{font-size:19px}#aktualni p{margin:2px 0 0!important}#aktualni .rada{grid-column:1/3;margin:0}.tise{background:none;border:1px solid #ffffff2e;color:#d5dde4;font-weight:500;padding:8px 12px}
+#stav{left:14px;top:14px}#zdroj{left:14px;top:60px;font-size:12px;line-height:1.7}
+#pozemek{background:#ffffff0d;border-radius:8px;padding:14px 16px;margin-bottom:16px}#pozemek h2{font-size:15px;margin-bottom:8px}#pozemek div.r{display:grid;grid-template-columns:1.6fr 1fr auto;gap:8px;align-items:end}#pozemek label{font-size:12px;color:#b9c4ce}#pozemek input{display:block;width:100%;margin-top:3px;font:15px system-ui;color:#fff;background:#2a333d;border:1px solid #ffffff30;border-radius:5px;padding:8px 10px}#pozemek input:focus{outline:2px solid #dd7429}#hledani{font-size:13px;margin-top:8px}#hledani:empty{display:none}.spatne{color:#ff9b84}#vyber{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#vyber button{font-size:12px;padding:6px 10px}
+#pravo{right:14px;top:14px;min-width:190px}#fps{opacity:.7;font-size:12px}#vykaz div{display:flex;justify-content:space-between;gap:18px;font-variant-numeric:tabular-nums}
+#hlaska{left:50%;bottom:150px;transform:translateX(-50%);opacity:0;transition:opacity .15s}#hlaska.je{opacity:1}
+#menu{position:fixed;inset:0;background:#0f1418b8;display:flex;overflow:auto;padding:24px}#menu[hidden]{display:none}#menu>div{margin:auto;width:min(640px,100%);background:#1b2229;border-radius:10px;padding:26px 30px}
+h1{font-size:26px;letter-spacing:-.01em}#menu p{color:#b9c4ce;margin:4px 0 16px}#menu h1{margin-bottom:14px}
+button{font:600 14px system-ui;color:#fff;background:#38444f;border:0;border-radius:6px;padding:10px 15px;cursor:pointer}button:hover{background:#4a5865}button:focus-visible{outline:2px solid #fff;outline-offset:2px}#stavet{background:#c8641e}#stavet:hover{background:#dd7429}
+.rada{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:18px 0}dt{white-space:nowrap}dd{margin:0;color:#d5dde4}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 8px;border-bottom:1px solid #ffffff1f}th{font-weight:500;color:#b9c4ce}#mody{font-size:12px;margin:0!important}#chyba{color:#ff9b84;font-weight:600}
+@media(max-width:760px){#lista div{width:60px;font-size:10px}}
+</style></head><body>
+<canvas id="platno"></canvas><canvas id="papir" hidden></canvas>
+<div id="hud"><div id="kriz"></div><div id="popis"><span> </span><small id="rada"></small></div><div id="znacky"></div><div id="okno" hidden></div><div id="faze" class="panel"></div><div id="stav" class="panel"></div><div id="zdroj" class="panel" hidden></div><div id="pravo" class="panel"><div id="fps"></div><div id="vykaz"></div></div>
+<div id="hlaska" class="panel"></div><div id="dole"><div id="parametry" class="panel"></div><div id="lista"></div></div></div>
+<form id="zadani" class="panel" hidden><b id="zadaniNazev"></b><div id="pole"></div><button id="potvrd" type="button">Použít</button><p><kbd>Enter</kbd> potvrdí, <kbd>Esc</kbd> zavře</p></form>
+<form id="projekt" class="okno" hidden><h2>Projekt</h2>
+<div class="sl"><fieldset><legend>Stavba</legend><label>Název<input name="nazev"></label><label>Typ<select name="typ"><option>rodinný dům</option><option>dvojdům</option><option>malý rekreační objekt</option><option>malý bytový dům</option><option>velký bytový dům</option><option>administrativní budova</option></select></label>
+<label>±0,000<input name="nula" inputmode="decimal"><i>m n. m.</i></label><label>Konstrukční výška<input name="kv" inputmode="numeric"><i>mm</i></label><label>Poslední podlaží<input name="kvPosledni" inputmode="numeric"><i>mm</i></label><label>Atika nad deskou<input name="atika" inputmode="numeric"><i>mm</i></label><label>Pod podlahou<input name="zaklad" inputmode="numeric"><i>mm</i></label></fieldset>
+<fieldset><legend>Limity územního plánu</legend><label>Zastavěnost max.<input name="l_zastavenost" inputmode="decimal"><i>%</i></label><label>Zast. plocha max.<input name="l_zastavenaMax" inputmode="decimal"><i>m²</i></label><label>Nezpevněné min.<input name="l_nezpevnene" inputmode="decimal"><i>%</i></label><label>Výška max.<input name="l_vyska" inputmode="decimal"><i>m</i></label><label>Odstup min.<input name="l_odstup" inputmode="decimal"><i>m</i></label><label>Podlaží max.<input name="l_podlazi" inputmode="numeric"><i>×</i></label><label>Odkud to je<input name="l_zdroj" placeholder="např. ÚP, plocha BV"></label></fieldset></div>
+<button class="hlavni">Uložit</button></form>
+<form id="napoveda" class="okno" hidden><h2>Nápověda</h2><dl>
+<dt><b>Ve 3D</b></dt><dd></dd>
+<dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>mezerník</kbd> <kbd>Shift</kbd></dt><dd>let, nahoru a dolů</dd>
+<dt>pravé / levé tlačítko</dt><dd>stavět / bourat nebo zrušit</dd>
+<dt><b>Ve 2D</b></dt><dd></dd>
+<dt>levé tlačítko</dt><dd>vybrat, umístit bod, chytit modrý úchop</dd>
+<dt>kolečko</dt><dd>točením zoom, stiskem posun, dvojklikem celá parcela</dd>
+<dt>pravé, <kbd>Enter</kbd>, mezerník</dt><dd>ukončit nebo zopakovat nástroj</dd>
+<dt><kbd>Delete</kbd> <kbd>M</kbd> <kbd>C</kbd> <kbd>Esc</kbd></dt><dd>smazat, přesunout, kopírovat, zrušit</dd>
+<dt><b>Všude</b></dt><dd></dd>
+<dt><kbd>F</kbd></dt><dd>další fáze: pozemek, situace, objem, konstrukce</dd>
+<dt><kbd>Shift</kbd> při tažení</dt><dd>pohyb jen po jedné ose</dd>
+<dt><kbd>R</kbd> / <kbd>Shift</kbd> + <kbd>R</kbd></dt><dd>natočit osy o 5° / podle nejbližší hranice</dd>
+<dt><kbd>1</kbd>–<kbd>0</kbd>, kolečko</dt><dd>nástroj</dd>
+<dt><kbd>Tab</kbd> nebo číslice</dt><dd>přesné rozměry</dd>
+<dt><kbd>P</kbd></dt><dd>projekt: ±0,000, výšky, limity</dd>
+<dt><kbd>V</kbd></dt><dd>půdorys a 3D</dd>
+<dt><kbd>C</kbd> <kbd>T</kbd></dt><dd>vodorovný řez, průhledný terén</dd>
+<dt><kbd>O</kbd> <kbd>B</kbd></dt><dd>snímek a katastr, okolní domy</dd>
+<dt><kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>zpět, se Shiftem vpřed</dd></dl><p id="mody"></p><button class="hlavni">Zavřít</button></form>
+<div id="menu"><div>
+<h1>Stavby3D – studie</h1>
+<section id="aktualni" hidden><div><h2 id="nazevProjektu"></h2><p id="popisProjektu"></p></div><button id="stavet">Pokračovat</button><div class="rada"><button id="ulozit" class="tise">Uložit do souboru</button><button id="novy" class="tise">Smazat stavbu</button></div></section>
+<form id="pozemek"><h2>Nový projekt</h2><div class="r"><label>Katastrální území<input id="ku" autocomplete="off"></label><label>Číslo parcely<input id="parcela" autocomplete="off"></label><button>Načíst</button></div>
+<label style="display:block;margin-top:8px">nebo adresa<input id="adresa" autocomplete="off"></label><div id="hledani" role="status"></div><div id="vyber"></div></form>
+<div class="rada"><button id="nacist" class="tise">Otevřít soubor</button><button id="ukazka" class="tise">Ukázkový pozemek</button><button id="dum" class="tise">Vzorový dům</button><button id="zmerit" class="tise">Změřit výkon</button></div>
+<input type="file" id="soubor" accept=".json" hidden><div id="chyba"></div><div id="vysledky"></div></div></div>
+<script src="src/jadro.js"></script><script src="src/hmoty.js"></script><script src="src/situace.js"></script><script src="src/zobrazeni.js"></script>
+<script src="mody/zaklad.js"></script><script src="mody/situace.js"></script><script src="mody/objem.js"></script><script src="mody/fotovoltaika.js"></script><script src="mody/cuzk.js"></script><script src="mody/zatez.js"></script>
+<script src="src/app.js"></script></body></html>

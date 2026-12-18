@@ -11,6 +11,7 @@ Prohlídka domu v detailu provádění stavby. Chůze jako v Minecraftu, rentgen
 | `src/` | program: `jadro` (tvary, kolize), `stavitel` (zápis prvků), `zobrazeni` (WebGL2), `app` (ovládání) |
 | `modely/` | RD Černolice: `cernolice` konstrukce, `cernolice-tzb` rozvody a nálezy, `cernolice-teren` DMR 5G, `cernolice-stav` odpovědi agenta |
 | `test/` | `node test/test.js --prisne`: objemy, trubky v betonu bez prostupu, volné konce trubek. `node test/krizeni.js`: trubky skrz sebe (zbývá jen napojení přípojky v RŠ3) |
+| `studie/` | starší studie pozemku a objemu: parcela a terén z ČÚZK, situace, hmoty; má vlastní README a test |
 | `nastroje/` | `pripominky.js`: výpis, čekání, odpověď |
 
 **Souřadnice:** X = (x − 25000) / 1000, Y = (y − 90000) / 1000 z modelu půdorysu v mm. Výška v metrech od ±0,000 = 367,900.
